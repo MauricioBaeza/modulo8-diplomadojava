@@ -1,0 +1,14 @@
+services:
+  mysql:
+    image: mariadb:10.6-ubi9
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    environment:
+      MYSQL_DATABASE: ${DATABASE}
+      MYSQL_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb-data:/var/lib/mysql
+volumes:
+  mariadb-data:
