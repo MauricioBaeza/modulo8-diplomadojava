@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 import com.store.exception.ResourceNotFoundException;
+import com.store.model.dto.request.CartItemUpdateDto;
 import com.store.model.dto.response.CartResponseDto;
 import com.store.model.dto.response.ProductCartResponseDto;
 import com.store.model.entity.Cart;
@@ -67,12 +68,13 @@ public class CartService {
     }
 
     @Transactional
-    public CartResponseDto updateProductAmount(Long userId, Long productId, Integer amount) {
+    public CartResponseDto updateProductAmount(Long userId, Long productId, CartItemUpdateDto item) {
         Cart cart = getCartEntity(userId);
         ProductCart productCart = productCartRepository
                 .findByCart_CartIdAndProduct_ProductId(cart.getCartId(), productId)
                 .orElseThrow(() -> new ResourceNotFoundException("El producto no se encuentra en el carrito"));
 
+        Integer amount = item.getAmount();
         if (amount == null || amount <= 0) {
             productCartRepository.delete(productCart);
         } else {

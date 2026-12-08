@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.store.model.dto.request.CartItemRequestDto;
+import com.store.model.dto.request.CartItemUpdateDto;
 import com.store.model.dto.response.CartResponseDto;
 import com.store.service.impl.CartService;
 
@@ -42,8 +43,8 @@ public class CartController {
     public ResponseEntity<CartResponseDto> updateProductAmount(
             @PathVariable Long userId,
             @PathVariable Long productId,
-            @Valid @RequestBody CartItemRequestDto dto) {
-        return ResponseEntity.ok(cartService.updateProductAmount(userId, productId, dto.getAmount()));
+            @Valid @RequestBody CartItemUpdateDto dto) {
+        return ResponseEntity.ok(cartService.updateProductAmount(userId, productId, dto));
     }
 
     @DeleteMapping("/{userId}/items/{productId}")
